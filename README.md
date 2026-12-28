@@ -1,0 +1,42 @@
+# home-apps-rules
+
+定制 OpenWrt 固件首页「应用分类」域名规则库的更新源。
+
+固件首页按终端/应用统计流量时，用这份规则按 DNS 应答域名后缀识别应用
+（识别优先级：用户自定义规则 > OAF > 本规则库域名分类 > nDPI > 端口推断）。
+
+## 文件
+
+- `home-apps.tsv` — 规则文件，固件的规则库更新地址指向它的 raw 链接：
+  `https://raw.githubusercontent.com/terryz89/home-apps-rules/main/home-apps.tsv`
+
+## 格式
+
+TSV，首行版本，其后每行一条规则，至少 5 列：
+
+```
+#version	2
+应用名	类别	品牌色	徽标字	域名后缀(逗号分隔)	端口(逗号分隔,可空)
+```
+
+- 域名后缀按后缀匹配：`qq.com` 可匹配 `*.qq.com`；写更具体的后缀
+  （如 `pvp.qq.com`）会优先于宽泛后缀。
+- 规则只依据公开域名后缀，不包含私有协议签名；识别不到的应用由
+  OAF / nDPI / 端口推断兜底，不编造规则。
+
+## 版本
+
+- v2（2026-12-29）：112 条。由 v1 的 43 条扩充，新增企业微信、腾讯会议、
+  王者荣耀/和平精英/英雄联盟等游戏、西瓜视频/芒果TV/咪咕/央视网、
+  喜马拉雅/酷狗/酷我、豆瓣/闲鱼、携程/同程/汽车之家/贝壳/58/BOSS直聘/
+  猎聘/顺丰/菜鸟、夸克/UC/360、小米/华为/OPPO/vivo/联想/三星/戴尔、
+  三大运营商、五大行、人民网/新华网/凤凰网/搜狐，以及 Apple/Microsoft/
+  Amazon/Netflix/Disney+/Spotify/X/Meta/WhatsApp/Discord/Reddit/Twitch/
+  Zoom/Dropbox/Adobe/NVIDIA/Docker/npm/PyPI/PlayStation/任天堂/Xbox 等。
+- v1：43 条，随固件内置。
+
+## 更新方式
+
+固件 LuCI 首页设置里填上面的 raw 地址，可手动「立即检查更新」或开启
+自动更新（每天至多一次）。下载后固件会校验 `#version` 行与每行列数，
+校验失败保留旧版不覆盖。
