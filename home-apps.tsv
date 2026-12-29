@@ -1,7 +1,8 @@
-#version	3
+#version	4
 # 国内应用分类库 (自有规则): 应用名	类别	品牌色	徽标字	域名后缀(逗号)	端口(逗号)
 # 依据: DNS 应答域名后缀匹配; 私有协议载荷无签名样本不识别, 不编造。
 # v3: 应用与域名信息参考 OAF 免费特征库 v26.4.10 (destan19 / openappfilter.com) 整理合并, 仅取域名后缀信息。
+# v4: 2026-12-29 真机流量识别补强: 光鸭云盘域名、Meraki 云管理隧道 (域名+端口7351)、爱奇艺补 jomodns 具体子域 (不整域)。BT做种/IPTV 为采样器行为判定, 不在此写死端口。
 微信	社交	#07c160	微	weixin.qq.com,wx.qq.com,mmbiz.qpic.cn,servicewechat.com,wx.qlogo.cn	
 QQ	社交	#12b7f5	Q	qq.com,qpic.cn,gtimg.cn,myqcloud.com	
 腾讯游戏	游戏	#0052d9	腾	tencent.com,wegame.com,qqgame.qq.com	
@@ -21,7 +22,7 @@ QQ	社交	#12b7f5	Q	qq.com,qpic.cn,gtimg.cn,myqcloud.com
 小红书	社交	#ff2442	红	xiaohongshu.com,xhscdn.com	
 微博	社交	#e6162d	博	weibo.com,weibo.cn,sinaimg.cn,sina.com.cn	
 知乎	资讯	#0066ff	知	zhihu.com,zhimg.com	
-爱奇艺	视频	#00be06	奇	iqiyi.com,iqiyipic.com,71edge.com,qy.net,inter.71edge.com	
+爱奇艺	视频	#00be06	奇	iqiyi.com,iqiyipic.com,71edge.com,qy.net,inter.71edge.com,opencdniqiyistatich3v6.jomodns.com	
 优酷	视频	#00a0e9	优	youku.com,ykimg.com	
 网易云音乐	音乐	#d33a31	云	music.163.com,music.126.net	
 QQ音乐	音乐	#31c27c	Q	y.qq.com,music.qq.com	
@@ -45,6 +46,8 @@ Telegram	社交	#229ed9	T	telegram.org,t.me,telegram.me
 迅雷	下载	#3f7fbf	迅	xunlei.com,sandai.net	
 百度网盘	下载	#06a7ff	盘	pan.baidu.com,baidupcs.com	
 阿里云盘	下载	#637dff	盘	aliyundrive.com,alipan.com	
+光鸭云盘	下载	#f59e0b	光	guangyapan.com	
+Meraki云管理	云服务	#67b346	M	meraki.com	7351
 企业微信	办公	#2b7de9	企	work.weixin.qq.com	
 腾讯会议	办公	#006eff	会	meeting.tencent.com,voovmeeting.com	
 王者荣耀	游戏	#c9a227	王	pvp.qq.com	
