@@ -1,14 +1,15 @@
-#version	5
+#version	6
 # 国内应用分类库 (自有规则): 应用名	类别	品牌色	徽标字	域名后缀(逗号)	端口(逗号)
 # 依据: DNS 应答域名后缀匹配; 私有协议载荷无签名样本不识别, 不编造。
 # v3: 应用与域名信息参考 OAF 免费特征库 v26.4.10 (destan19 / openappfilter.com) 整理合并, 仅取域名后缀信息。
+# v6: 2026-12-29 抖音补缺口域名 douyinpic.com/douyincdn.com/zijieapi.com。
 # v5: 2026-12-29 代理节点/Lucky转发为采样器行为判定: 代理按私有配置服务器域名动态解析的目的 IP 判定 (HY 跳跃段不按端口段单独判定, 避免误吞同段 P2P), Lucky 按本机进程实际监听端口判定; 个人服务器域名/端口不进公开规则库。
 # v4: 2026-12-29 真机流量识别补强: 光鸭云盘域名、Meraki 云管理隧道 (域名+端口7351)、爱奇艺补 jomodns 具体子域 (不整域)。BT做种/IPTV 为采样器行为判定, 不在此写死端口。
 微信	社交	#07c160	微	weixin.qq.com,wx.qq.com,mmbiz.qpic.cn,servicewechat.com,wx.qlogo.cn	
 QQ	社交	#12b7f5	Q	qq.com,qpic.cn,gtimg.cn,myqcloud.com	
 腾讯游戏	游戏	#0052d9	腾	tencent.com,wegame.com,qqgame.qq.com	
 腾讯视频	视频	#ff5c38	视	v.qq.com,video.qq.com,tvp.qq.com	
-抖音	视频	#161823	抖	douyin.com,douyinvod.com,snssdk.com,amemv.com,bytedance.com,pstatp.com,volcsirius.com,ecombdapi.com	
+抖音	视频	#161823	抖	douyin.com,douyinvod.com,snssdk.com,amemv.com,bytedance.com,pstatp.com,volcsirius.com,ecombdapi.com,douyinpic.com,douyincdn.com,zijieapi.com	
 今日头条	资讯	#f04142	头	toutiao.com,toutiaocdn.com	
 哔哩哔哩	视频	#fb7299	B	bilibili.com,hdslb.com,bilivideo.com,bilibili.tv,data.bilibili.com,biliapi.net	
 淘宝/天猫	购物	#ff5000	淘	taobao.com,tmall.com,alicdn.com,mmstat.com	
