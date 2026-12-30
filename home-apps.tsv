@@ -1,4 +1,5 @@
-#version	7
+#version	8
+# v8: 2026-12-30 真机端口识别: 爱奇艺补 gitv.tv (电视银河奇异果, 5100 长连接由采样器按行为判定: 同终端有爱奇艺流 + 未识别 5100); 新增先声智能 ssapi.cn (8080 日志上报实测 log.client.ssapi.cn)。8080 为通用端口 (微信 extshort.weixin.qq.com 已被 weixin.qq.com 后缀覆盖/迅雷配置 sandai.net 已覆盖), 不写死端口命名; 4064 手机 P2P 上传应用未确认, 不硬加; 18844 迅雷 peer 已由迅雷行为判定覆盖。
 # v7: 2026-12-30 光鸭云盘补 guangyacdn.com; 下载节点 IP 直连 HTTPS 无域名/SNI, 由采样器按行为判定 (同终端有光鸭流 + 未识别 443 大下行), 不写死节点 IP。
 # 国内应用分类库 (自有规则): 应用名	类别	品牌色	徽标字	域名后缀(逗号)	端口(逗号)
 # 依据: DNS 应答域名后缀匹配; 私有协议载荷无签名样本不识别, 不编造。
@@ -25,7 +26,7 @@ QQ	社交	#12b7f5	Q	qq.com,qpic.cn,gtimg.cn,myqcloud.com
 小红书	社交	#ff2442	红	xiaohongshu.com,xhscdn.com	
 微博	社交	#e6162d	博	weibo.com,weibo.cn,sinaimg.cn,sina.com.cn	
 知乎	资讯	#0066ff	知	zhihu.com,zhimg.com	
-爱奇艺	视频	#00be06	奇	iqiyi.com,iqiyipic.com,71edge.com,qy.net,inter.71edge.com,opencdniqiyistatich3v6.jomodns.com	
+爱奇艺	视频	#00be06	奇	iqiyi.com,iqiyipic.com,71edge.com,qy.net,inter.71edge.com,opencdniqiyistatich3v6.jomodns.com,gitv.tv	
 优酷	视频	#00a0e9	优	youku.com,ykimg.com	
 网易云音乐	音乐	#d33a31	云	music.163.com,music.126.net	
 QQ音乐	音乐	#31c27c	Q	y.qq.com,music.qq.com	
@@ -303,3 +304,4 @@ WiFi万能钥匙	生活	#f59e0b	W	51y5.net,ttwifi.net
 汇丰银行	金融	#1677ff	汇	hsbc.com.cn	
 光大银行	金融	#1677ff	光	cebbank.com	
 民生银行	金融	#1677ff	民	cmbc.com.cn	
+先声智能	教育	#2b7de9	先	ssapi.cn	
