@@ -1,4 +1,5 @@
-#version	6
+#version	7
+# v7: 2026-12-30 光鸭云盘补 guangyacdn.com; 下载节点 IP 直连 HTTPS 无域名/SNI, 由采样器按行为判定 (同终端有光鸭流 + 未识别 443 大下行), 不写死节点 IP。
 # 国内应用分类库 (自有规则): 应用名	类别	品牌色	徽标字	域名后缀(逗号)	端口(逗号)
 # 依据: DNS 应答域名后缀匹配; 私有协议载荷无签名样本不识别, 不编造。
 # v3: 应用与域名信息参考 OAF 免费特征库 v26.4.10 (destan19 / openappfilter.com) 整理合并, 仅取域名后缀信息。
@@ -48,7 +49,7 @@ Telegram	社交	#229ed9	T	telegram.org,t.me,telegram.me
 迅雷	下载	#3f7fbf	迅	xunlei.com,sandai.net	
 百度网盘	下载	#06a7ff	盘	pan.baidu.com,baidupcs.com	
 阿里云盘	下载	#637dff	盘	aliyundrive.com,alipan.com	
-光鸭云盘	下载	#f59e0b	光	guangyapan.com	
+光鸭云盘	下载	#f59e0b	光	guangyapan.com,guangyacdn.com	
 Meraki云管理	云服务	#67b346	M	meraki.com	7351
 企业微信	办公	#2b7de9	企	work.weixin.qq.com	
 腾讯会议	办公	#006eff	会	meeting.tencent.com,voovmeeting.com	
