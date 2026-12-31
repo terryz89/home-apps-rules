@@ -1,4 +1,5 @@
-#version	8
+#version	9
+# v9: 2026-12-31 「AI服务」合并行拆分: OpenAI/Claude/DeepSeek/Kimi/智谱AI/通义千问各自单独识别并显示官方 logo (原域名集合不变), 新增 Muse (muse.ai)。
 # v8: 2026-12-30 真机端口识别: 爱奇艺补 gitv.tv (电视银河奇异果, 5100 长连接由采样器按行为判定: 同终端有爱奇艺流 + 未识别 5100); 新增先声智能 ssapi.cn (8080 日志上报实测 log.client.ssapi.cn)。8080 为通用端口 (微信 extshort.weixin.qq.com 已被 weixin.qq.com 后缀覆盖/迅雷配置 sandai.net 已覆盖), 不写死端口命名; 4064 手机 P2P 上传应用未确认, 不硬加; 18844 迅雷 peer 已由迅雷行为判定覆盖。
 # v7: 2026-12-30 光鸭云盘补 guangyacdn.com; 下载节点 IP 直连 HTTPS 无域名/SNI, 由采样器按行为判定 (同终端有光鸭流 + 未识别 443 大下行), 不写死节点 IP。
 # 国内应用分类库 (自有规则): 应用名	类别	品牌色	徽标字	域名后缀(逗号)	端口(逗号)
@@ -42,7 +43,13 @@ WPS	办公	#d52b1e	W	wps.cn,wps.com,kingsoft.com
 Steam	游戏	#171a21	S	steampowered.com,steamstatic.com,steamcommunity.com	
 Epic	游戏	#2a2a2a	E	epicgames.com,unrealengine.com	
 魔兽世界	游戏	#5b3a8e	魔	battle.net,blizzard.com,worldofwarcraft.com	
-AI服务	AI	#10a37f	AI	openai.com,anthropic.com,claude.ai,deepseek.com,moonshot.cn,zhipuai.cn,qwen.ai	
+OpenAI	AI	#000000	O	openai.com	
+Claude	AI	#d97757	C	anthropic.com,claude.ai	
+DeepSeek	AI	#4d6bfe	D	deepseek.com	
+Kimi	AI	#000000	K	moonshot.cn	
+智谱AI	AI	#000000	智	zhipuai.cn	
+通义千问	AI	#615ced	千	qwen.ai	
+Muse	AI	#0064e0	M	muse.ai	
 Google	搜索	#4285f4	G	google.com,googleapis.com,gstatic.com,googlevideo.com	
 YouTube	视频	#ff0000	▶	youtube.com,ytimg.com,googlevideo.com	
 GitHub	开发	#24292e	GH	github.com,githubusercontent.com,githubassets.com	
