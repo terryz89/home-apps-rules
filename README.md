@@ -20,7 +20,7 @@ Lucky 转发按本机 lucky 进程实际监听端口判定。个人服务器域�
 TSV，首行版本，其后每行一条规则，至少 5 列：
 
 ```
-#version	10
+#version	11
 应用名	类别	品牌色	徽标字	域名后缀(逗号分隔)	端口(逗号分隔,可空)
 ```
 
@@ -31,6 +31,17 @@ TSV，首行版本，其后每行一条规则，至少 5 列：
   服务端口（如 Meraki 云管理隧道 7351），P2P/做种类流量不写死端口。
 
 ## 版本
+
+- v11（2026-12-31）：341 条。每日识别（真机 DNS/nDPI 实测）：
+  新增 Plex 单独条目（`plex.tv`/`plex.bz`，NAS Plex pubsub 实测，
+  logo 已在首页图标集）；Apple 补 `apple-dns.net`/`apple-dns.cn`/
+  `aaplimg.com`/`icloud.com.cn` 及 APNs 专用端口 5223
+  （`courier.push.apple.com` 实测）；Microsoft 补
+  `cloud.microsoft`（Outlook/Teams/Office 服务网格实测）；
+  WPS 补 `wpsdns.com`；支付宝补 `alipaydns.com`；YouTube 补
+  googlevideo 证书别名 `xn--ngstr-lra8j.com`；百度补
+  `shifen.com`（百度自建 CNAME 域）。通用 CDN/GSLB
+  （cloudfront/akamai/tdns*/cdnhwc 等）不整域收录，避免误吞。
 
 - v10（2026-12-31）：340 条。主流 AI 服务统一纳入（国内+国外），
   新增 36 家单独识别、类别统一 AI 并显示官方 logo：Gemini、Grok、

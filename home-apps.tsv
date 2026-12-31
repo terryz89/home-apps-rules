@@ -1,4 +1,5 @@
-#version	10
+#version	11
+# v11: 2026-12-31 每日识别: 新增 Plex 单独条目 (plex.tv/plex.bz, NAS Plex pubsub 实测, logo 已在首页图标集); Apple 补 apple-dns.net/apple-dns.cn/aaplimg.com/icloud.com.cn + APNs 专用端口 5223 (courier.push.apple.com 实测); Microsoft 补 cloud.microsoft (Outlook/Teams/Office 服务网格实测, 不整域误吞); WPS 补 wpsdns.com; 支付宝补 alipaydns.com; YouTube 补 googlevideo 证书别名 xn--ngstr-lra8j.com; 百度补 shifen.com (百度自建 CNAME 域)。通用 CDN/GSLB (cloudfront/akamai/tdns*/cdnhwc 等) 不整域收录。
 # v10: 2026-12-31 主流 AI 服务统一纳入 (国内+国外): 新增 36 家单独识别 (Gemini/Grok/Perplexity/Microsoft Copilot/Meta AI/Poe/Character.AI/Mistral AI/Hugging Face/Midjourney/Runway/Suno/ElevenLabs/Ideogram/Leonardo AI/Adobe Firefly/Cursor/Devin-Windsurf/Replit/Lovable/v0/GitHub Copilot/文心一言/腾讯元宝/讯飞星火/MiniMax-海螺AI/阶跃星辰/百川智能/万知/天工AI/秘塔AI/商汤商量/扣子Coze/即梦AI/可灵AI/纳米AI), 类别统一 AI 并显示官方 logo; 豆包类别 生活->AI; 已有七家补确切服务域名 (ChatGPT chatgpt.com 等/Kimi kimi.com/智谱 chatglm.cn,bigmodel.cn,z.ai/通义 qianwen.com,tongyi.aliyun.com 等)。通用父域 (google.com/microsoft.com/baidu.com/tencent.com/aliyun.com 等) 不整域收录, 只写确切服务子域, 靠后缀最长匹配优先于父域规则。
 # v9: 2026-12-31 「AI服务」合并行拆分: OpenAI/Claude/DeepSeek/Kimi/智谱AI/通义千问各自单独识别并显示官方 logo (原域名集合不变), 新增 Muse (muse.ai)。
 # v8: 2026-12-30 真机端口识别: 爱奇艺补 gitv.tv (电视银河奇异果, 5100 长连接由采样器按行为判定: 同终端有爱奇艺流 + 未识别 5100); 新增先声智能 ssapi.cn (8080 日志上报实测 log.client.ssapi.cn)。8080 为通用端口 (微信 extshort.weixin.qq.com 已被 weixin.qq.com 后缀覆盖/迅雷配置 sandai.net 已覆盖), 不写死端口命名; 4064 手机 P2P 上传应用未确认, 不硬加; 18844 迅雷 peer 已由迅雷行为判定覆盖。
@@ -17,10 +18,10 @@ QQ	社交	#12b7f5	Q	qq.com,qpic.cn,gtimg.cn,myqcloud.com
 今日头条	资讯	#f04142	头	toutiao.com,toutiaocdn.com	
 哔哩哔哩	视频	#fb7299	B	bilibili.com,hdslb.com,bilivideo.com,bilibili.tv,data.bilibili.com,biliapi.net	
 淘宝/天猫	购物	#ff5000	淘	taobao.com,tmall.com,alicdn.com,mmstat.com	
-支付宝	金融	#1677ff	支	alipay.com,alipayobjects.com,alive.alipay.com	
+支付宝	金融	#1677ff	支	alipay.com,alipayobjects.com,alive.alipay.com,alipaydns.com	
 阿里云	云服务	#ff6a00	阿	aliyuncs.com,aliyun.com	
 京东	购物	#e1251b	京	jd.com,360buyimg.com,jdcloud.com,jdcdn.com,vod.300hu.com	
-百度	搜索	#306eff	百	baidu.com,bdstatic.com,bcebos.com,www.baidu.com,m.baidu.com	
+百度	搜索	#306eff	百	baidu.com,bdstatic.com,bcebos.com,www.baidu.com,m.baidu.com,shifen.com	
 网易	游戏	#d43c33	网	163.com,netease.com,126.net,127.net,www.163.com,www.126.com	
 米哈游	游戏	#5a4fcf	米	mihoyo.com,yuanshen.com,honkaiimpact3.com,hoyoverse.com	
 拼多多	购物	#e02e24	拼	pinduoduo.com,yangkeduo.com,pddpic.com,s1p.cdntip.com	
@@ -34,7 +35,7 @@ QQ	社交	#12b7f5	Q	qq.com,qpic.cn,gtimg.cn,myqcloud.com
 QQ音乐	音乐	#31c27c	Q	y.qq.com,music.qq.com	
 钉钉	办公	#0089ff	钉	dingtalk.com,dingtalkapps.com	
 飞书	办公	#3370ff	飞	feishu.cn,larksuite.com	
-WPS	办公	#d52b1e	W	wps.cn,wps.com,kingsoft.com	
+WPS	办公	#d52b1e	W	wps.cn,wps.com,kingsoft.com,wpsdns.com	
 高德地图	出行	#00b0f0	高	amap.com,autonavi.com	
 美团	生活	#ffc300	美	meituan.com,meituan.net,dpfile.com	
 饿了么	生活	#0097ff	饿	ele.me,elemecdn.com,eleme.com	
@@ -88,7 +89,7 @@ MiniMax/海螺AI	AI	#e7352c	M	minimaxi.com,minimax.io,hailuoai.com,hailuoai.vide
 可灵AI	AI	#000000	灵	klingai.com,klingai.kuaishou.com	
 纳米AI	AI	#00c853	纳	bot.360.com,n.cn	
 Google	搜索	#4285f4	G	google.com,googleapis.com,gstatic.com,googlevideo.com	
-YouTube	视频	#ff0000	▶	youtube.com,ytimg.com,googlevideo.com	
+YouTube	视频	#ff0000	▶	youtube.com,ytimg.com,googlevideo.com,xn--ngstr-lra8j.com	
 GitHub	开发	#24292e	GH	github.com,githubusercontent.com,githubassets.com	
 Telegram	社交	#229ed9	T	telegram.org,t.me,telegram.me	
 迅雷	下载	#3f7fbf	迅	xunlei.com,sandai.net	
@@ -141,10 +142,11 @@ vivo	数码	#415fff	v	vivo.com.cn
 新华网	资讯	#005bac	新	xinhuanet.com	
 凤凰网	资讯	#e60012	凤	ifeng.com	
 搜狐	资讯	#d71920	狐	sohu.com,www.sohu.com,m.sohu.com	
-Apple	数码	#555555		apple.com,icloud.com,mzstatic.com	
-Microsoft	办公	#00a4ef	M	microsoft.com,live.com,outlook.com,office.com,windowsupdate.com	
+Apple	数码	#555555		apple.com,icloud.com,mzstatic.com,apple-dns.net,apple-dns.cn,aaplimg.com,icloud.com.cn	5223
+Microsoft	办公	#00a4ef	M	microsoft.com,live.com,outlook.com,office.com,windowsupdate.com,cloud.microsoft	
 Amazon	购物	#ff9900	a	amazon.com,amazonaws.com,media-amazon.com	
 Netflix	视频	#e50914	N	netflix.com,nflxvideo.net	
+Plex	视频	#e5a00d	P	plex.tv,plex.bz	
 Disney+	视频	#113ccf	D	disneyplus.com,dssott.com	
 Spotify	音乐	#1db954	S	spotify.com,scdn.co	
 X	社交	#000000	X	twitter.com,x.com,twimg.com	
