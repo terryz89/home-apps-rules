@@ -1,4 +1,5 @@
-#version	9
+#version	10
+# v10: 2026-12-31 主流 AI 服务统一纳入 (国内+国外): 新增 36 家单独识别 (Gemini/Grok/Perplexity/Microsoft Copilot/Meta AI/Poe/Character.AI/Mistral AI/Hugging Face/Midjourney/Runway/Suno/ElevenLabs/Ideogram/Leonardo AI/Adobe Firefly/Cursor/Devin-Windsurf/Replit/Lovable/v0/GitHub Copilot/文心一言/腾讯元宝/讯飞星火/MiniMax-海螺AI/阶跃星辰/百川智能/万知/天工AI/秘塔AI/商汤商量/扣子Coze/即梦AI/可灵AI/纳米AI), 类别统一 AI 并显示官方 logo; 豆包类别 生活->AI; 已有七家补确切服务域名 (ChatGPT chatgpt.com 等/Kimi kimi.com/智谱 chatglm.cn,bigmodel.cn,z.ai/通义 qianwen.com,tongyi.aliyun.com 等)。通用父域 (google.com/microsoft.com/baidu.com/tencent.com/aliyun.com 等) 不整域收录, 只写确切服务子域, 靠后缀最长匹配优先于父域规则。
 # v9: 2026-12-31 「AI服务」合并行拆分: OpenAI/Claude/DeepSeek/Kimi/智谱AI/通义千问各自单独识别并显示官方 logo (原域名集合不变), 新增 Muse (muse.ai)。
 # v8: 2026-12-30 真机端口识别: 爱奇艺补 gitv.tv (电视银河奇异果, 5100 长连接由采样器按行为判定: 同终端有爱奇艺流 + 未识别 5100); 新增先声智能 ssapi.cn (8080 日志上报实测 log.client.ssapi.cn)。8080 为通用端口 (微信 extshort.weixin.qq.com 已被 weixin.qq.com 后缀覆盖/迅雷配置 sandai.net 已覆盖), 不写死端口命名; 4064 手机 P2P 上传应用未确认, 不硬加; 18844 迅雷 peer 已由迅雷行为判定覆盖。
 # v7: 2026-12-30 光鸭云盘补 guangyacdn.com; 下载节点 IP 直连 HTTPS 无域名/SNI, 由采样器按行为判定 (同终端有光鸭流 + 未识别 443 大下行), 不写死节点 IP。
@@ -43,13 +44,49 @@ WPS	办公	#d52b1e	W	wps.cn,wps.com,kingsoft.com
 Steam	游戏	#171a21	S	steampowered.com,steamstatic.com,steamcommunity.com	
 Epic	游戏	#2a2a2a	E	epicgames.com,unrealengine.com	
 魔兽世界	游戏	#5b3a8e	魔	battle.net,blizzard.com,worldofwarcraft.com	
-OpenAI	AI	#000000	O	openai.com	
-Claude	AI	#d97757	C	anthropic.com,claude.ai	
+OpenAI	AI	#000000	O	openai.com,chatgpt.com,oaistatic.com,oaiusercontent.com	
+Claude	AI	#d97757	C	anthropic.com,claude.ai,claude.com	
 DeepSeek	AI	#4d6bfe	D	deepseek.com	
-Kimi	AI	#000000	K	moonshot.cn	
-智谱AI	AI	#000000	智	zhipuai.cn	
-通义千问	AI	#615ced	千	qwen.ai	
+Kimi	AI	#000000	K	moonshot.cn,kimi.com,moonshot.ai	
+智谱AI	AI	#000000	智	zhipuai.cn,chatglm.cn,bigmodel.cn,z.ai	
+通义千问	AI	#615ced	千	qwen.ai,qianwen.com,tongyi.aliyun.com,dashscope.aliyuncs.com	
 Muse	AI	#0064e0	M	muse.ai	
+Gemini	AI	#4796e3	G	gemini.google.com,aistudio.google.com,generativelanguage.googleapis.com	
+Grok	AI	#000000	G	grok.com,x.ai	
+Perplexity	AI	#20808d	P	perplexity.ai	
+Microsoft Copilot	AI	#0078d4	C	copilot.microsoft.com	
+Meta AI	AI	#0082fb	M	meta.ai	
+Poe	AI	#5d3fd3	P	poe.com	
+Character.AI	AI	#000000	C	character.ai	
+Mistral AI	AI	#ff7000	M	mistral.ai	
+Hugging Face	AI	#ffd21e	H	huggingface.co	
+Midjourney	AI	#000000	M	midjourney.com	
+Runway	AI	#000000	R	runwayml.com	
+Suno	AI	#000000	S	suno.com	
+ElevenLabs	AI	#000000	E	elevenlabs.io	
+Ideogram	AI	#000000	I	ideogram.ai	
+Leonardo AI	AI	#7c3aed	L	leonardo.ai	
+Adobe Firefly	AI	#eb1000	F	firefly.adobe.com	
+Cursor	AI	#000000	C	cursor.com,cursor.sh,cursorapi.com	
+Devin/Windsurf	AI	#09b6a2	D	devin.ai,windsurf.com	
+Replit	AI	#f26207	R	replit.com	
+Lovable	AI	#ff5c8a	L	lovable.dev	
+v0	AI	#000000	v0	v0.app,v0.dev	
+GitHub Copilot	AI	#24292e	GH	githubcopilot.com	
+文心一言	AI	#306eff	文	wenxin.baidu.com,yiyan.baidu.com	
+腾讯元宝	AI	#0052d9	元	yuanbao.tencent.com,hunyuan.tencent.com	
+讯飞星火	AI	#0070f3	星	xinghuo.xfyun.cn	
+MiniMax/海螺AI	AI	#e7352c	M	minimaxi.com,minimax.io,hailuoai.com,hailuoai.video	
+阶跃星辰	AI	#0057ff	阶	stepfun.com,yuewen.cn	
+百川智能	AI	#3b5bdb	百	baichuan-ai.com	
+万知	AI	#6c3ce9	万	wanzhi.com,lingyiwanwu.com	
+天工AI	AI	#1a73e8	天	tiangong.cn	
+秘塔AI	AI	#000000	秘	metaso.cn	
+商汤商量	AI	#00b0b9	商	chat.sensetime.com,sensenova.cn	
+扣子Coze	AI	#4e40e5	扣	coze.cn,coze.com	
+即梦AI	AI	#7b61ff	梦	jimeng.jianying.com,dreamina.capcut.com	
+可灵AI	AI	#000000	灵	klingai.com,klingai.kuaishou.com	
+纳米AI	AI	#00c853	纳	bot.360.com,n.cn	
 Google	搜索	#4285f4	G	google.com,googleapis.com,gstatic.com,googlevideo.com	
 YouTube	视频	#ff0000	▶	youtube.com,ytimg.com,googlevideo.com	
 GitHub	开发	#24292e	GH	github.com,githubusercontent.com,githubassets.com	
@@ -295,7 +332,7 @@ vivo官网	网站	#306eff	V	www.vivo.com.cn
 小爱音箱	生活	#f59e0b	小	ai.xiaomi.com,mina.mi.com	
 搜狗拼音	生活	#f59e0b	搜	pinyin.sogou.com	
 世纪佳缘	生活	#f59e0b	世	jiayuan.com	
-豆包	生活	#f59e0b	豆	doubao.com	
+豆包	AI	#f59e0b	豆	doubao.com	
 WiFi万能钥匙	生活	#f59e0b	W	51y5.net,ttwifi.net	
 交通银行	金融	#1677ff	交	bankcomm.com	
 邮政储蓄	金融	#1677ff	邮	psbc.com	

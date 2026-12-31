@@ -20,7 +20,7 @@ Lucky 转发按本机 lucky 进程实际监听端口判定。个人服务器域�
 TSV，首行版本，其后每行一条规则，至少 5 列：
 
 ```
-#version	9
+#version	10
 应用名	类别	品牌色	徽标字	域名后缀(逗号分隔)	端口(逗号分隔,可空)
 ```
 
@@ -31,6 +31,21 @@ TSV，首行版本，其后每行一条规则，至少 5 列：
   服务端口（如 Meraki 云管理隧道 7351），P2P/做种类流量不写死端口。
 
 ## 版本
+
+- v10（2026-12-31）：340 条。主流 AI 服务统一纳入（国内+国外），
+  新增 36 家单独识别、类别统一 AI 并显示官方 logo：Gemini、Grok、
+  Perplexity、Microsoft Copilot、Meta AI、Poe、Character.AI、
+  Mistral AI、Hugging Face、Midjourney、Runway、Suno、ElevenLabs、
+  Ideogram、Leonardo AI、Adobe Firefly、Cursor、
+  Devin/Windsurf、Replit、Lovable、v0、GitHub Copilot、文心一言、
+  腾讯元宝、讯飞星火、MiniMax/海螺AI、阶跃星辰、百川智能、万知、天工AI、
+  秘塔AI、商汤商量、扣子Coze、即梦AI、可灵AI、纳米AI。豆包类别
+  由「生活」修正为 AI；已有七家补确切服务域名（ChatGPT
+  `chatgpt.com`、Kimi `kimi.com`、智谱 `chatglm.cn`/`bigmodel.cn`/
+  `z.ai`、通义 `qianwen.com`/`tongyi.aliyun.com` 等）。通用父域
+  （`google.com`、`microsoft.com`、`baidu.com`、`tencent.com`、
+  `aliyun.com` 等）不整域收录，只写确切服务子域，靠后缀最长匹配
+  优先于父域规则，避免误吞。
 
 - v9（2026-12-31）：304 条。「AI服务」合并行拆分为 OpenAI、
   Claude、DeepSeek、Kimi、智谱AI、通义千问（原域名集合不变），
