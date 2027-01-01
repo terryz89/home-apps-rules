@@ -20,7 +20,7 @@ Lucky 转发按本机 lucky 进程实际监听端口判定。个人服务器域�
 TSV，首行版本，其后每行一条规则，至少 5 列：
 
 ```
-#version	11
+#version	12
 应用名	类别	品牌色	徽标字	域名后缀(逗号分隔)	端口(逗号分隔,可空)
 ```
 
@@ -31,6 +31,18 @@ TSV，首行版本，其后每行一条规则，至少 5 列：
   服务端口（如 Meraki 云管理隧道 7351），P2P/做种类流量不写死端口。
 
 ## 版本
+
+- v12（2027-01-01）：346 条。每日识别（真机 DNS/nDPI 实测）：
+  新增群晖Synology（`synology.com`/`synology.cn`/
+  `quickconnect.to`/`quickconnect.cn`，NAS 更新/QuickConnect 实测）、
+  荣耀Honor（`hihonor.com`/`hihonorcloud.com`，手机云服务实测）、
+  TMDB（`themoviedb.org`）、极光推送（`jpush.cn`）、
+  Stripe（`stripe.com`）单独条目并显示官方 logo；
+  微信补 `wechatpay.cn`/`weixin.qq.com.cn`；拼多多补
+  `pinduoduo.net`/`pddugc.com`；Microsoft 补 `skype.com`；
+  Apple 补 `cdn-apple.com`；中国联通补 `wo.cn`；
+  支付宝补 `alipay.com.cn`；百度补 `bdurl.net`。
+  通用 CDN/GSLB 不整域收录，避免误吞。
 
 - v11（2026-12-31）：341 条。每日识别（真机 DNS/nDPI 实测）：
   新增 Plex 单独条目（`plex.tv`/`plex.bz`，NAS Plex pubsub 实测，
